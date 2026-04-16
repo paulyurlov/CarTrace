@@ -27,6 +27,7 @@
 		AA000018 /* EditCarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000018 /* EditCarView.swift */; };
 		AA000019 /* ExpenseCategoryHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019 /* ExpenseCategoryHelper.swift */; };
 		AA000020 /* AddCareExpenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020 /* AddCareExpenseView.swift */; };
+		AA000021 /* SummaryCardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021 /* SummaryCardPickerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +52,7 @@
 		AB000018 /* EditCarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCarView.swift; sourceTree = "<group>"; };
 		AB000019 /* ExpenseCategoryHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseCategoryHelper.swift; sourceTree = "<group>"; };
 		AB000020 /* AddCareExpenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCareExpenseView.swift; sourceTree = "<group>"; };
+		AB000021 /* SummaryCardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCardPickerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -151,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				AB000016 /* StatCardView.swift */,
+				AB000021 /* SummaryCardPickerView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -252,6 +255,7 @@
 				AA000018 /* EditCarView.swift in Sources */,
 				AA000019 /* ExpenseCategoryHelper.swift in Sources */,
 				AA000020 /* AddCareExpenseView.swift in Sources */,
+				AA000021 /* SummaryCardPickerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

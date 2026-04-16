@@ -14,6 +14,7 @@ final class Car {
     var currentMileage: Int
     var photoData: Data?
     var dateAdded: Date
+    var summaryCardCategories: String = "Ремонт,ТО"
 
     @Relationship(deleteRule: .cascade, inverse: \ExpenseRecord.car)
     var expenses: [ExpenseRecord] = []
@@ -58,4 +59,20 @@ final class Car {
     func totalExpenses(for category: ExpenseCategory) -> Double {
         expenses(for: category).reduce(0) { $0 + $1.amount }
     }
+
+    var selectedSummaryCategories: Set<ExpenseCategory> {
+        get {
+            let names = summaryCardCategories.split(separator: ",").map(String.init)
+            return Set(names.compactMap { ExpenseCategory(rawValue: $0) })
+        }
+        set {
+            summaryCardCategories = newValue.map(\.rawValue).sorted().joined(separator: ",")
+        }
+    }
+
+    var summaryCardTotal: Double {
+        selectedSummaryCategories.reduce(0) { $0 + totalExpenses(for: $1) }
+    }
+
+    static let fixedStatCategories: Set<ExpenseCategory> = [.fuel]
 }

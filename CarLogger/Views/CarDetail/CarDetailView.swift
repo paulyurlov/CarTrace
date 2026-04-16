@@ -11,6 +11,7 @@ struct CarDetailView: View {
     @State private var selectedCategory: ExpenseCategory?
     @State private var showingEditCar = false
     @State private var showingDeleteAlert = false
+    @State private var showingSummaryPicker = false
 
     var body: some View {
         ScrollView {
@@ -65,10 +66,6 @@ struct CarDetailView: View {
         }
     }
 
-    private var repairAndServiceTotal: Double {
-        car.totalExpenses(for: .repair) + car.totalExpenses(for: .service)
-    }
-
     private var statsGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
             StatCardView(
@@ -89,12 +86,26 @@ struct CarDetailView: View {
                 icon: ExpenseCategory.fuel.icon,
                 color: ExpenseCategory.fuel.color
             )
-            StatCardView(
-                title: "Ремонт + ТО",
-                value: FormattingHelper.formatCurrency(repairAndServiceTotal),
-                icon: "wrench.and.screwdriver",
-                color: .red
-            )
+
+            Button { showingSummaryPicker = true } label: {
+                StatCardView(
+                    title: "Обслуживание",
+                    value: FormattingHelper.formatCurrency(car.summaryCardTotal),
+                    icon: "checklist",
+                    color: .purple
+                )
+                .overlay(alignment: .topTrailing) {
+                    Image(systemName: "pencil.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.purple.opacity(0.6))
+                        .padding(8)
+                }
+            }
+            .buttonStyle(.plain)
+        }
+        .sheet(isPresented: $showingSummaryPicker) {
+            SummaryCardPickerView(car: car)
+                .presentationDetents([.medium])
         }
     }
 
