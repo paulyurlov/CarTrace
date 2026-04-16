@@ -13,7 +13,7 @@ struct CarCardView: View {
         .padding(14)
         .background {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(.background)
+                .fill(Color(.tertiarySystemBackground))
                 .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 2)
         }
         .overlay {

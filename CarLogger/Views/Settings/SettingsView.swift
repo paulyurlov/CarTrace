@@ -7,6 +7,8 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \Car.dateAdded, order: .reverse) private var cars: [Car]
 
+    @AppStorage("appTheme") private var appTheme: String = AppTheme.system.rawValue
+
     @State private var showingExporter = false
     @State private var showingImporter = false
     @State private var showingRestoreAlert = false
@@ -19,6 +21,34 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Оформление") {
+                    ForEach(AppTheme.allCases, id: \.rawValue) { theme in
+                        Button {
+                            appTheme = theme.rawValue
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: theme.icon)
+                                    .font(.system(size: 14, weight: .medium))
+                                    .foregroundStyle(.primary)
+                                    .frame(width: 28, height: 28)
+                                    .background(.quaternary)
+                                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+                                Text(theme.rawValue)
+                                    .foregroundStyle(.primary)
+
+                                Spacer()
+
+                                if appTheme == theme.rawValue {
+                                    Image(systemName: "checkmark")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.accent)
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Section {
                     Button {
                         exportBackup()

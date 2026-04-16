@@ -27,6 +27,7 @@ struct CarDetailView: View {
             .padding(.horizontal)
             .padding(.bottom, 32)
         }
+        .background(Color(.systemGray6))
         .navigationTitle(car.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -153,7 +154,7 @@ struct CarDetailView: View {
         .padding(12)
         .background {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(.background)
+                .fill(Color(.tertiarySystemBackground))
                 .shadow(color: .black.opacity(0.04), radius: 4, x: 0, y: 1)
         }
         .overlay {

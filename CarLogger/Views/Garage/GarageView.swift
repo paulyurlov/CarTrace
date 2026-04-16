@@ -16,6 +16,7 @@ struct GarageView: View {
                     carList
                 }
             }
+            .background(Color(.systemGray6))
             .navigationTitle("Гараж")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
