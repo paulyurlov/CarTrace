@@ -15,14 +15,15 @@ struct AddExpenseView: View {
     @State private var note = ""
 
     private var simpleCategories: [ExpenseCategory] {
-        ExpenseCategory.allCases.filter { !$0.hasParts }
+        ExpenseCategory.allCases.filter { !$0.hasParts && !$0.hasSubcategories }
     }
 
     init(car: Car, preselectedCategory: ExpenseCategory? = nil) {
         self.car = car
         self.preselectedCategory = preselectedCategory
         let initial = preselectedCategory ?? .fuel
-        _category = State(initialValue: initial.hasParts ? .fuel : initial)
+        let fallback: ExpenseCategory = (initial.hasParts || initial.hasSubcategories) ? .fuel : initial
+        _category = State(initialValue: fallback)
     }
 
     var body: some View {

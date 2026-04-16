@@ -17,7 +17,7 @@ struct ExpenseRowView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(category.rawValue)
+                Text(expense.displayTitle)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
 

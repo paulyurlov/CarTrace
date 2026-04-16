@@ -7,6 +7,7 @@ struct CarDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showingAddExpense = false
     @State private var showingAddMaintenance = false
+    @State private var showingAddCare = false
     @State private var selectedCategory: ExpenseCategory?
     @State private var showingEditCar = false
     @State private var showingDeleteAlert = false
@@ -46,6 +47,9 @@ struct CarDetailView: View {
         }
         .sheet(isPresented: $showingAddMaintenance) {
             AddMaintenanceView(car: car, category: selectedCategory ?? .repair)
+        }
+        .sheet(isPresented: $showingAddCare) {
+            AddSubcategoryExpenseView(car: car, category: selectedCategory ?? .care)
         }
         .sheet(isPresented: $showingEditCar) {
             EditCarView(car: car)
@@ -151,6 +155,8 @@ struct CarDetailView: View {
         selectedCategory = category
         if category.hasParts {
             showingAddMaintenance = true
+        } else if category.hasSubcategories {
+            showingAddCare = true
         } else {
             showingAddExpense = true
         }

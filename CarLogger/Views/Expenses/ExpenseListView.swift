@@ -76,6 +76,8 @@ struct ExpenseListView: View {
         .sheet(isPresented: $showingAddExpense) {
             if category.hasParts {
                 AddMaintenanceView(car: car, category: category)
+            } else if category.hasSubcategories {
+                AddSubcategoryExpenseView(car: car, category: category)
             } else {
                 AddExpenseView(car: car, preselectedCategory: category)
             }
