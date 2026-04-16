@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA000001 /* CarLoggerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* CarLoggerApp.swift */; };
+		AA000001 /* CarTraceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* CarTraceApp.swift */; };
 		AA000002 /* Car.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002 /* Car.swift */; };
 		AA000003 /* ExpenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* ExpenseRecord.swift */; };
 		AA000004 /* MaintenancePart.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* MaintenancePart.swift */; };
@@ -33,8 +33,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		AB000000 /* CarLogger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarLogger.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB000001 /* CarLoggerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarLoggerApp.swift; sourceTree = "<group>"; };
+		AB000000 /* CarTrace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarTrace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB000001 /* CarTraceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTraceApp.swift; sourceTree = "<group>"; };
 		AB000002 /* Car.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Car.swift; sourceTree = "<group>"; };
 		AB000003 /* ExpenseRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseRecord.swift; sourceTree = "<group>"; };
 		AB000004 /* MaintenancePart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenancePart.swift; sourceTree = "<group>"; };
@@ -73,21 +73,21 @@
 		AD000000 = {
 			isa = PBXGroup;
 			children = (
-				AD000001 /* CarLogger */,
+				AD000001 /* CarTrace */,
 				AD000099 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-	AD000001 /* CarLogger */ = {
+	AD000001 /* CarTrace */ = {
 		isa = PBXGroup;
 		children = (
-			AB000001 /* CarLoggerApp.swift */,
+			AB000001 /* CarTraceApp.swift */,
 			AD000002 /* Models */,
 			AD000009 /* Services */,
 			AD000003 /* Views */,
 			AB000017 /* Assets.xcassets */,
 		);
-		path = CarLogger;
+		path = CarTrace;
 			sourceTree = "<group>";
 		};
 		AD000002 /* Models */ = {
@@ -183,7 +183,7 @@
 		AD000099 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AB000000 /* CarLogger.app */,
+				AB000000 /* CarTrace.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -191,9 +191,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AE000001 /* CarLogger */ = {
+		AE000001 /* CarTrace */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AF000003 /* Build configuration list for PBXNativeTarget "CarLogger" */;
+			buildConfigurationList = AF000003 /* Build configuration list for PBXNativeTarget "CarTrace" */;
 			buildPhases = (
 				AC000002 /* Sources */,
 				AC000001 /* Frameworks */,
@@ -203,9 +203,9 @@
 			);
 			dependencies = (
 			);
-			name = CarLogger;
-			productName = CarLogger;
-			productReference = AB000000 /* CarLogger.app */;
+			name = CarTrace;
+			productName = CarTrace;
+			productReference = AB000000 /* CarTrace.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -223,7 +223,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AF000001 /* Build configuration list for PBXProject "CarLogger" */;
+			buildConfigurationList = AF000001 /* Build configuration list for PBXProject "CarTrace" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ru;
 			hasScannedForEncodings = 0;
@@ -237,7 +237,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AE000001 /* CarLogger */,
+				AE000001 /* CarTrace */,
 			);
 		};
 /* End PBXProject section */
@@ -258,7 +258,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA000001 /* CarLoggerApp.swift in Sources */,
+				AA000001 /* CarTraceApp.swift in Sources */,
 				AA000002 /* Car.swift in Sources */,
 				AA000003 /* ExpenseRecord.swift in Sources */,
 				AA000004 /* MaintenancePart.swift in Sources */,
@@ -472,7 +472,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AF000001 /* Build configuration list for PBXProject "CarLogger" */ = {
+		AF000001 /* Build configuration list for PBXProject "CarTrace" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AF000010 /* Debug */,
@@ -481,7 +481,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AF000003 /* Build configuration list for PBXNativeTarget "CarLogger" */ = {
+		AF000003 /* Build configuration list for PBXNativeTarget "CarTrace" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AF000020 /* Debug */,
