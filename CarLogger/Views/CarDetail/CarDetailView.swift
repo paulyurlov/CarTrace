@@ -6,6 +6,7 @@ struct CarDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var showingAddExpense = false
+    @State private var showingAddMaintenance = false
     @State private var selectedCategory: ExpenseCategory?
     @State private var showingEditCar = false
     @State private var showingDeleteAlert = false
@@ -43,6 +44,9 @@ struct CarDetailView: View {
         .sheet(isPresented: $showingAddExpense) {
             AddExpenseView(car: car, preselectedCategory: selectedCategory)
         }
+        .sheet(isPresented: $showingAddMaintenance) {
+            AddMaintenanceView(car: car, category: selectedCategory ?? .repair)
+        }
         .sheet(isPresented: $showingEditCar) {
             EditCarView(car: car)
         }
@@ -55,6 +59,10 @@ struct CarDetailView: View {
         } message: {
             Text("Все записи расходов для этого автомобиля будут удалены")
         }
+    }
+
+    private var repairAndServiceTotal: Double {
+        car.totalExpenses(for: .repair) + car.totalExpenses(for: .service)
     }
 
     private var statsGrid: some View {
@@ -78,10 +86,10 @@ struct CarDetailView: View {
                 color: ExpenseCategory.fuel.color
             )
             StatCardView(
-                title: "Ремонт/ТО",
-                value: FormattingHelper.formatCurrency(car.totalExpenses(for: .maintenance)),
-                icon: ExpenseCategory.maintenance.icon,
-                color: ExpenseCategory.maintenance.color
+                title: "Ремонт + ТО",
+                value: FormattingHelper.formatCurrency(repairAndServiceTotal),
+                icon: "wrench.and.screwdriver",
+                color: .red
             )
         }
     }
@@ -139,15 +147,29 @@ struct CarDetailView: View {
         }
     }
 
+    private func openAdd(for category: ExpenseCategory) {
+        selectedCategory = category
+        if category.hasParts {
+            showingAddMaintenance = true
+        } else {
+            showingAddExpense = true
+        }
+    }
+
     private var recentExpensesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Последние записи")
                     .font(.headline)
                 Spacer()
-                Button {
-                    selectedCategory = nil
-                    showingAddExpense = true
+                Menu {
+                    ForEach(ExpenseCategory.allCases, id: \.self) { category in
+                        Button {
+                            openAdd(for: category)
+                        } label: {
+                            Label(category.rawValue, systemImage: category.icon)
+                        }
+                    }
                 } label: {
                     Label("Добавить", systemImage: "plus")
                         .font(.subheadline.weight(.medium))

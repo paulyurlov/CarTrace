@@ -3,11 +3,12 @@ import SwiftData
 
 struct MaintenanceListView: View {
     @Bindable var car: Car
+    let category: ExpenseCategory
     @Environment(\.modelContext) private var modelContext
     @State private var showingAddMaintenance = false
 
     private var maintenanceRecords: [ExpenseRecord] {
-        car.expenses(for: .maintenance).sorted { $0.date > $1.date }
+        car.expenses(for: category).sorted { $0.date > $1.date }
     }
 
     var body: some View {
@@ -21,7 +22,7 @@ struct MaintenanceListView: View {
             }
             .onDelete(perform: deleteRecords)
         }
-        .navigationTitle("Ремонт и ТО")
+        .navigationTitle(category.rawValue)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -32,14 +33,14 @@ struct MaintenanceListView: View {
             }
         }
         .sheet(isPresented: $showingAddMaintenance) {
-            AddMaintenanceView(car: car)
+            AddMaintenanceView(car: car, category: category)
         }
         .overlay {
             if maintenanceRecords.isEmpty {
                 ContentUnavailableView {
-                    Label("Нет записей", systemImage: "wrench.and.screwdriver")
+                    Label("Нет записей", systemImage: category.icon)
                 } description: {
-                    Text("Добавьте запись о ремонте или техобслуживании")
+                    Text("Добавьте запись в категории \"\(category.rawValue)\"")
                 }
             }
         }
@@ -48,7 +49,7 @@ struct MaintenanceListView: View {
     private func maintenanceRow(_ record: ExpenseRecord) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(record.note.isEmpty ? "Ремонт/ТО" : record.note)
+                Text(record.note.isEmpty ? category.rawValue : record.note)
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
                 Spacer()

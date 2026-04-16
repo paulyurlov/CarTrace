@@ -6,7 +6,12 @@ enum ExpenseCategory: String, CaseIterable, Codable {
     case kasko = "КАСКО"
     case fuel = "Топливо"
     case carWash = "Мойка"
-    case maintenance = "Ремонт/ТО"
+    case repair = "Ремонт"
+    case service = "ТО"
+
+    var hasParts: Bool {
+        self == .repair || self == .service
+    }
 }
 
 @Model
@@ -43,7 +48,7 @@ final class ExpenseRecord {
     }
 
     var isMaintenance: Bool {
-        expenseCategory == .maintenance
+        expenseCategory.hasParts
     }
 
     var partsTotal: Double {

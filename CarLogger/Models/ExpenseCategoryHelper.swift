@@ -7,7 +7,8 @@ extension ExpenseCategory {
         case .kasko: return "shield.lefthalf.filled"
         case .fuel: return "fuelpump.fill"
         case .carWash: return "drop.fill"
-        case .maintenance: return "wrench.and.screwdriver.fill"
+        case .repair: return "wrench.and.screwdriver.fill"
+        case .service: return "gearshape.2.fill"
         }
     }
 
@@ -17,7 +18,8 @@ extension ExpenseCategory {
         case .kasko: return .indigo
         case .fuel: return .orange
         case .carWash: return .cyan
-        case .maintenance: return .red
+        case .repair: return .red
+        case .service: return .purple
         }
     }
 }

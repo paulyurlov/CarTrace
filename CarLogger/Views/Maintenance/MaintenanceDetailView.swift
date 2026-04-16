@@ -15,11 +15,11 @@ struct MaintenanceDetailView: View {
                             .font(.system(size: 28, weight: .bold, design: .rounded))
                     }
                     Spacer()
-                    Image(systemName: "wrench.and.screwdriver.fill")
+                    Image(systemName: expense.expenseCategory.icon)
                         .font(.system(size: 28))
-                        .foregroundStyle(.red)
+                        .foregroundStyle(expense.expenseCategory.color)
                         .frame(width: 52, height: 52)
-                        .background(Color.red.opacity(0.1))
+                        .background(expense.expenseCategory.color.opacity(0.1))
                         .clipShape(Circle())
                 }
             }
@@ -69,7 +69,7 @@ struct MaintenanceDetailView: View {
                 }
             }
         }
-        .navigationTitle("Ремонт/ТО")
+        .navigationTitle(expense.expenseCategory.rawValue)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

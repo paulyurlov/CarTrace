@@ -49,7 +49,7 @@ struct ExpenseListView: View {
             } else {
                 Section("Записи") {
                     ForEach(filteredExpenses) { expense in
-                        if category == .maintenance {
+                        if category.hasParts {
                             NavigationLink {
                                 MaintenanceDetailView(expense: expense)
                             } label: {
@@ -74,8 +74,8 @@ struct ExpenseListView: View {
             }
         }
         .sheet(isPresented: $showingAddExpense) {
-            if category == .maintenance {
-                AddMaintenanceView(car: car)
+            if category.hasParts {
+                AddMaintenanceView(car: car, category: category)
             } else {
                 AddExpenseView(car: car, preselectedCategory: category)
             }

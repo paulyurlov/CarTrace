@@ -10,6 +10,7 @@ struct PartEntry: Identifiable {
 
 struct AddMaintenanceView: View {
     let car: Car
+    let category: ExpenseCategory
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -35,7 +36,7 @@ struct AddMaintenanceView: View {
                 partsSection
                 noteSection
             }
-            .navigationTitle("Ремонт / ТО")
+            .navigationTitle(category.rawValue)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -138,7 +139,7 @@ struct AddMaintenanceView: View {
         let parsedMileage = Int(mileage) ?? 0
 
         let expense = ExpenseRecord(
-            category: .maintenance,
+            category: category,
             amount: parsedAmount,
             mileage: parsedMileage,
             date: date,

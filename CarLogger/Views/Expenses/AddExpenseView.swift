@@ -14,15 +14,15 @@ struct AddExpenseView: View {
     @State private var date = Date()
     @State private var note = ""
 
-    private var nonMaintenanceCategories: [ExpenseCategory] {
-        ExpenseCategory.allCases.filter { $0 != .maintenance }
+    private var simpleCategories: [ExpenseCategory] {
+        ExpenseCategory.allCases.filter { !$0.hasParts }
     }
 
     init(car: Car, preselectedCategory: ExpenseCategory? = nil) {
         self.car = car
         self.preselectedCategory = preselectedCategory
         let initial = preselectedCategory ?? .fuel
-        _category = State(initialValue: initial == .maintenance ? .fuel : initial)
+        _category = State(initialValue: initial.hasParts ? .fuel : initial)
     }
 
     var body: some View {
@@ -30,7 +30,7 @@ struct AddExpenseView: View {
             Form {
                 Section("Категория") {
                     Picker("Категория", selection: $category) {
-                        ForEach(nonMaintenanceCategories, id: \.self) { cat in
+                        ForEach(simpleCategories, id: \.self) { cat in
                             Label(cat.rawValue, systemImage: cat.icon).tag(cat)
                         }
                     }
