@@ -28,6 +28,8 @@
 		AA000019 /* ExpenseCategoryHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019 /* ExpenseCategoryHelper.swift */; };
 		AA000020 /* AddCareExpenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020 /* AddCareExpenseView.swift */; };
 		AA000021 /* SummaryCardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021 /* SummaryCardPickerView.swift */; };
+		AA000023 /* BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023 /* BackupService.swift */; };
+		AA000024 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +55,8 @@
 		AB000019 /* ExpenseCategoryHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseCategoryHelper.swift; sourceTree = "<group>"; };
 		AB000020 /* AddCareExpenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCareExpenseView.swift; sourceTree = "<group>"; };
 		AB000021 /* SummaryCardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCardPickerView.swift; sourceTree = "<group>"; };
+		AB000023 /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
+		AB000024 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,15 +78,16 @@
 			);
 			sourceTree = "<group>";
 		};
-		AD000001 /* CarLogger */ = {
-			isa = PBXGroup;
-			children = (
-				AB000001 /* CarLoggerApp.swift */,
-				AD000002 /* Models */,
-				AD000003 /* Views */,
-				AB000017 /* Assets.xcassets */,
-			);
-			path = CarLogger;
+	AD000001 /* CarLogger */ = {
+		isa = PBXGroup;
+		children = (
+			AB000001 /* CarLoggerApp.swift */,
+			AD000002 /* Models */,
+			AD000009 /* Services */,
+			AD000003 /* Views */,
+			AB000017 /* Assets.xcassets */,
+		);
+		path = CarLogger;
 			sourceTree = "<group>";
 		};
 		AD000002 /* Models */ = {
@@ -96,16 +101,33 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		AD000003 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				AD000004 /* Garage */,
-				AD000005 /* CarDetail */,
-				AD000006 /* Expenses */,
-				AD000007 /* Maintenance */,
-				AD000008 /* Components */,
-			);
-			path = Views;
+	AD000009 /* Services */ = {
+		isa = PBXGroup;
+		children = (
+			AB000023 /* BackupService.swift */,
+		);
+		path = Services;
+		sourceTree = "<group>";
+	};
+	AD000010 /* Settings */ = {
+		isa = PBXGroup;
+		children = (
+			AB000024 /* SettingsView.swift */,
+		);
+		path = Settings;
+		sourceTree = "<group>";
+	};
+	AD000003 /* Views */ = {
+		isa = PBXGroup;
+		children = (
+			AD000004 /* Garage */,
+			AD000005 /* CarDetail */,
+			AD000006 /* Expenses */,
+			AD000007 /* Maintenance */,
+			AD000008 /* Components */,
+			AD000010 /* Settings */,
+		);
+		path = Views;
 			sourceTree = "<group>";
 		};
 		AD000004 /* Garage */ = {
@@ -256,6 +278,8 @@
 				AA000019 /* ExpenseCategoryHelper.swift in Sources */,
 				AA000020 /* AddCareExpenseView.swift in Sources */,
 				AA000021 /* SummaryCardPickerView.swift in Sources */,
+				AA000023 /* BackupService.swift in Sources */,
+				AA000024 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -381,44 +405,44 @@
 			};
 			name = Release;
 		};
-		AF000020 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = ALGV48B8M5;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = CarTrace;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Сделайте фото вашего автомобиля";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Выберите фото вашего автомобиля";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.choomba.carlogger.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
+	AF000020 /* Debug */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			DEVELOPMENT_TEAM = ALGV48B8M5;
+			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_KEY_CFBundleDisplayName = CarTrace;
+			INFOPLIST_KEY_NSCameraUsageDescription = "Сделайте фото вашего автомобиля";
+			INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Выберите фото вашего автомобиля";
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/Frameworks",
+			);
+			MARKETING_VERSION = 1.0;
+			PRODUCT_BUNDLE_IDENTIFIER = com.choomba.carlogger.app;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+			SUPPORTS_MACCATALYST = NO;
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
 		};
-		AF000021 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+		name = Debug;
+	};
+	AF000021 /* Release */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+			CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ALGV48B8M5;
 				GENERATE_INFOPLIST_FILE = YES;

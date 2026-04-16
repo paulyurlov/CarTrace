@@ -5,6 +5,7 @@ struct GarageView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Car.dateAdded, order: .reverse) private var cars: [Car]
     @State private var showingAddCar = false
+    @State private var showingSettings = false
 
     var body: some View {
         NavigationStack {
@@ -17,6 +18,13 @@ struct GarageView: View {
             }
             .navigationTitle("Гараж")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         showingAddCar = true
@@ -28,6 +36,9 @@ struct GarageView: View {
             }
             .sheet(isPresented: $showingAddCar) {
                 AddCarView()
+            }
+            .sheet(isPresented: $showingSettings) {
+                SettingsView()
             }
         }
     }
