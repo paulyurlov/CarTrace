@@ -9,13 +9,12 @@ struct EditCarView: View {
     @State private var model: String
     @State private var year: Int
     @State private var licensePlate: String
-    @State private var vin: String
-    @State private var color: String
     @State private var fuelType: String
-    @State private var engineVolume: String
     @State private var currentMileage: String
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var photoData: Data?
+    @State private var customFields: [DetailFieldEntry]
+    @State private var categoryOrder: [ExpenseCategory]
 
     private let fuelTypes = ["Бензин", "Дизель", "Газ", "Электро", "Гибрид"]
     private let currentYear = Calendar.current.component(.year, from: Date())
@@ -26,12 +25,13 @@ struct EditCarView: View {
         _model = State(initialValue: car.model)
         _year = State(initialValue: car.year)
         _licensePlate = State(initialValue: car.licensePlate)
-        _vin = State(initialValue: car.vin)
-        _color = State(initialValue: car.color)
         _fuelType = State(initialValue: car.fuelType)
-        _engineVolume = State(initialValue: car.engineVolume)
         _currentMileage = State(initialValue: car.currentMileage > 0 ? String(car.currentMileage) : "")
         _photoData = State(initialValue: car.photoData)
+        _customFields = State(initialValue: car.parsedCustomDetails.map {
+            DetailFieldEntry(key: $0.key, value: $0.value)
+        })
+        _categoryOrder = State(initialValue: car.orderedCategories)
     }
 
     var body: some View {
@@ -41,6 +41,8 @@ struct EditCarView: View {
                 mainInfoSection
                 detailsSection
                 mileageSection
+                visibilitySection
+                categoryOrderSection
             }
             .navigationTitle("Редактировать")
             .navigationBarTitleDisplayMode(.inline)
@@ -113,14 +115,28 @@ struct EditCarView: View {
         Section("Детали") {
             TextField("Гос. номер", text: $licensePlate)
                 .textInputAutocapitalization(.characters)
-            TextField("VIN", text: $vin)
-                .textInputAutocapitalization(.characters)
-            TextField("Цвет", text: $color)
             Picker("Тип топлива", selection: $fuelType) {
                 ForEach(fuelTypes, id: \.self) { Text($0) }
             }
-            TextField("Объём двигателя (л)", text: $engineVolume)
-                .keyboardType(.decimalPad)
+
+            ForEach($customFields) { $field in
+                HStack(spacing: 10) {
+                    TextField("Название", text: $field.key)
+                        .frame(maxWidth: .infinity)
+                    Divider()
+                    TextField("Значение", text: $field.value)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .onDelete { indices in
+                customFields.remove(atOffsets: indices)
+            }
+
+            Button {
+                customFields.append(DetailFieldEntry())
+            } label: {
+                Label("Добавить параметр", systemImage: "plus.circle")
+            }
         }
     }
 
@@ -131,17 +147,76 @@ struct EditCarView: View {
         }
     }
 
+    private var allKeys: [String] {
+        let customKeys = customFields
+            .map { $0.key.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        return Car.builtInDetailKeys + customKeys
+    }
+
+    private var visibilitySection: some View {
+        Section {
+            ForEach(allKeys, id: \.self) { key in
+                Toggle(key, isOn: Binding(
+                    get: { car.visibleHeaderSet.contains(key) },
+                    set: { newValue in
+                        var current = car.visibleHeaderSet
+                        if newValue {
+                            current.insert(key)
+                        } else {
+                            current.remove(key)
+                        }
+                        car.visibleHeaderSet = current
+                    }
+                ))
+            }
+        } header: {
+            Text("Отображение на карточке")
+        } footer: {
+            Text("Выберите параметры, которые будут видны на экране автомобиля")
+        }
+    }
+
+    private var categoryOrderSection: some View {
+        Section {
+            ForEach(categoryOrder, id: \.self) { category in
+                HStack(spacing: 10) {
+                    Image(systemName: category.icon)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(category.color)
+                        .frame(width: 28, height: 28)
+                        .background(category.color.opacity(0.1))
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+                    Text(category.rawValue)
+                        .font(.subheadline)
+                }
+            }
+            .onMove { from, to in
+                categoryOrder.move(fromOffsets: from, toOffset: to)
+            }
+        } header: {
+            Text("Порядок разделов")
+        } footer: {
+            Text("Перетащите для изменения порядка отображения на экране автомобиля")
+        }
+        .environment(\.editMode, .constant(.active))
+    }
+
     private func save() {
         car.make = make.trimmingCharacters(in: .whitespaces)
         car.model = model.trimmingCharacters(in: .whitespaces)
         car.year = year
         car.licensePlate = licensePlate.trimmingCharacters(in: .whitespaces)
-        car.vin = vin.trimmingCharacters(in: .whitespaces)
-        car.color = color.trimmingCharacters(in: .whitespaces)
         car.fuelType = fuelType
-        car.engineVolume = engineVolume.trimmingCharacters(in: .whitespaces)
         car.currentMileage = Int(currentMileage) ?? car.currentMileage
         car.photoData = photoData
+        let details = customFields.map {
+            (key: $0.key.trimmingCharacters(in: .whitespaces),
+             value: $0.value.trimmingCharacters(in: .whitespaces))
+        }
+        car.setCustomDetails(details)
+        car.categoryOrder = categoryOrder.map(\.rawValue).joined(separator: ",")
         dismiss()
     }
 

@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct CarLoggerApp: App {
+struct CarTraceApp: App {
     var body: some Scene {
         WindowGroup {
             GarageView()

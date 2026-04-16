@@ -115,7 +115,7 @@ struct CarDetailView: View {
                 .font(.headline)
 
             VStack(spacing: 8) {
-                ForEach(ExpenseCategory.allCases, id: \.self) { category in
+                ForEach(car.orderedCategories, id: \.self) { category in
                     NavigationLink {
                         ExpenseListView(car: car, category: category)
                     } label: {

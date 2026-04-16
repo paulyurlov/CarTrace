@@ -390,7 +390,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ALGV48B8M5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Car Logger";
+				INFOPLIST_KEY_CFBundleDisplayName = CarTrace;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Сделайте фото вашего автомобиля";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Выберите фото вашего автомобиля";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -422,7 +422,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ALGV48B8M5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Car Logger";
+				INFOPLIST_KEY_CFBundleDisplayName = CarTrace;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Сделайте фото вашего автомобиля";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Выберите фото вашего автомобиля";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

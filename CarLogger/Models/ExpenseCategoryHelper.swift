@@ -3,8 +3,6 @@ import SwiftUI
 extension ExpenseCategory {
     var icon: String {
         switch self {
-        case .osago: return "shield.checkered"
-        case .kasko: return "shield.lefthalf.filled"
         case .fuel: return "fuelpump.fill"
         case .care: return "sparkles"
         case .repair: return "wrench.and.screwdriver.fill"
@@ -15,8 +13,6 @@ extension ExpenseCategory {
 
     var color: Color {
         switch self {
-        case .osago: return .blue
-        case .kasko: return .indigo
         case .fuel: return .orange
         case .care: return .cyan
         case .repair: return .red
@@ -29,15 +25,51 @@ extension ExpenseCategory {
 struct SubcategoryHelper {
     static let fallbackSubcategory = "Другое"
 
-    static func icon(for subcategory: String) -> String {
-        switch subcategory {
-        case "Мойка": return "drop.fill"
-        case "Шиномонтаж": return "circle.circle"
-        case "Парковка": return "p.circle.fill"
-        case "Платная дорога": return "road.lanes"
-        case "Другое": return "questionmark.circle"
-        default: return "tag.fill"
+    static let iconPalette: [String] = [
+        "car.fill",
+        "car.side.fill",
+        "key.fill",
+        "lock.fill",
+        "lightbulb.fill",
+        "battery.100percent",
+        "bolt.fill",
+        "steeringwheel",
+        "oilcan.fill",
+        "fanblades.fill",
+        "paintbrush.fill",
+        "star.fill",
+        "wrench.fill",
+        "hammer.fill",
+        "leaf.fill",
+        "mappin.circle.fill",
+        "flag.checkered",
+        "horn.fill",
+        "snowflake",
+        "sun.max.fill",
+        "thermometer.medium",
+        "camera.fill",
+        "shield.fill",
+        "bell.fill",
+    ]
+
+    static let builtInIcons: [String: String] = [
+        "ОСАГО": "shield.checkered",
+        "КАСКО": "shield.lefthalf.filled",
+        "Мойка": "drop.fill",
+        "Шиномонтаж": "circle.circle",
+        "Парковка": "p.circle.fill",
+        "Платная дорога": "road.lanes",
+        "Другое": "questionmark.circle",
+    ]
+
+    static func icon(for subcategory: String, car: Car? = nil) -> String {
+        if let builtIn = builtInIcons[subcategory] {
+            return builtIn
         }
+        if let car, let custom = car.customIcon(for: subcategory) {
+            return custom
+        }
+        return "tag.fill"
     }
 
     static func isCustom(_ subcategory: String, for category: ExpenseCategory) -> Bool {

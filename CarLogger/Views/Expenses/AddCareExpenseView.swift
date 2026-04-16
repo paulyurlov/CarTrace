@@ -2,13 +2,14 @@ import SwiftUI
 import SwiftData
 
 struct AddSubcategoryExpenseView: View {
-    let car: Car
+    @Bindable var car: Car
     let category: ExpenseCategory
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     @State private var selectedSubcategory: String
     @State private var customSubcategory = ""
+    @State private var customIcon = "car.fill"
     @State private var isCustom = false
     @State private var amount = ""
     @State private var mileage = ""
@@ -40,6 +41,9 @@ struct AddSubcategoryExpenseView: View {
         NavigationStack {
             Form {
                 subcategorySection
+                if isCustom {
+                    iconPickerSection
+                }
                 amountSection
                 detailsSection
                 noteSection
@@ -81,7 +85,7 @@ struct AddSubcategoryExpenseView: View {
                     selectedSubcategory = sub
                 } label: {
                     HStack(spacing: 10) {
-                        Image(systemName: SubcategoryHelper.icon(for: sub))
+                        Image(systemName: SubcategoryHelper.icon(for: sub, car: car))
                             .font(.system(size: 14))
                             .foregroundStyle(category.color)
                             .frame(width: 28, height: 28)
@@ -143,6 +147,29 @@ struct AddSubcategoryExpenseView: View {
         }
     }
 
+    private var iconPickerSection: some View {
+        Section("Иконка") {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 6), spacing: 12) {
+                ForEach(SubcategoryHelper.iconPalette, id: \.self) { icon in
+                    Button {
+                        customIcon = icon
+                    } label: {
+                        Image(systemName: icon)
+                            .font(.system(size: 18))
+                            .foregroundStyle(customIcon == icon ? .white : category.color)
+                            .frame(width: 40, height: 40)
+                            .background {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .fill(customIcon == icon ? category.color : category.color.opacity(0.1))
+                            }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
     private var amountSection: some View {
         Section("Сумма") {
             HStack {
@@ -191,6 +218,10 @@ struct AddSubcategoryExpenseView: View {
     private func save() {
         let parsedAmount = Double(amount.replacingOccurrences(of: ",", with: ".")) ?? 0
         let parsedMileage = Int(mileage) ?? 0
+
+        if isCustom && !resolvedSubcategory.isEmpty {
+            car.setCustomIcon(customIcon, for: resolvedSubcategory)
+        }
 
         let expense = ExpenseRecord(
             category: category,

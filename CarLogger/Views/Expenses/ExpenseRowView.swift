@@ -7,9 +7,16 @@ struct ExpenseRowView: View {
         expense.expenseCategory
     }
 
+    private var rowIcon: String {
+        if category.hasSubcategories && !expense.subcategory.isEmpty {
+            return SubcategoryHelper.icon(for: expense.subcategory, car: expense.car)
+        }
+        return category.icon
+    }
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: category.icon)
+            Image(systemName: rowIcon)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(category.color)
                 .frame(width: 32, height: 32)

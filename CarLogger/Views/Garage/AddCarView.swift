@@ -2,6 +2,12 @@ import SwiftUI
 import PhotosUI
 import SwiftData
 
+struct DetailFieldEntry: Identifiable {
+    let id = UUID()
+    var key: String = ""
+    var value: String = ""
+}
+
 struct AddCarView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -10,13 +16,12 @@ struct AddCarView: View {
     @State private var model = ""
     @State private var year = Calendar.current.component(.year, from: Date())
     @State private var licensePlate = ""
-    @State private var vin = ""
-    @State private var color = ""
     @State private var fuelType = "Бензин"
-    @State private var engineVolume = ""
     @State private var currentMileage = ""
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var photoData: Data?
+    @State private var customFields: [DetailFieldEntry] = []
+    @State private var visibleDetails: Set<String> = ["Гос. номер", "Тип топлива"]
 
     private let fuelTypes = ["Бензин", "Дизель", "Газ", "Электро", "Гибрид"]
     private let currentYear = Calendar.current.component(.year, from: Date())
@@ -28,6 +33,7 @@ struct AddCarView: View {
                 mainInfoSection
                 detailsSection
                 mileageSection
+                visibilitySection
             }
             .navigationTitle("Новый автомобиль")
             .navigationBarTitleDisplayMode(.inline)
@@ -101,14 +107,28 @@ struct AddCarView: View {
         Section("Детали") {
             TextField("Гос. номер", text: $licensePlate)
                 .textInputAutocapitalization(.characters)
-            TextField("VIN", text: $vin)
-                .textInputAutocapitalization(.characters)
-            TextField("Цвет", text: $color)
             Picker("Тип топлива", selection: $fuelType) {
                 ForEach(fuelTypes, id: \.self) { Text($0) }
             }
-            TextField("Объём двигателя (л)", text: $engineVolume)
-                .keyboardType(.decimalPad)
+
+            ForEach($customFields) { $field in
+                HStack(spacing: 10) {
+                    TextField("Название", text: $field.key)
+                        .frame(maxWidth: .infinity)
+                    Divider()
+                    TextField("Значение", text: $field.value)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .onDelete { indices in
+                customFields.remove(atOffsets: indices)
+            }
+
+            Button {
+                customFields.append(DetailFieldEntry())
+            } label: {
+                Label("Добавить параметр", systemImage: "plus.circle")
+            }
         }
     }
 
@@ -119,19 +139,50 @@ struct AddCarView: View {
         }
     }
 
+    private var allKeys: [String] {
+        let customKeys = customFields
+            .map { $0.key.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        return Car.builtInDetailKeys + customKeys
+    }
+
+    private var visibilitySection: some View {
+        Section {
+            ForEach(allKeys, id: \.self) { key in
+                Toggle(key, isOn: Binding(
+                    get: { visibleDetails.contains(key) },
+                    set: { newValue in
+                        if newValue {
+                            visibleDetails.insert(key)
+                        } else {
+                            visibleDetails.remove(key)
+                        }
+                    }
+                ))
+            }
+        } header: {
+            Text("Отображение на карточке")
+        } footer: {
+            Text("Выберите параметры, которые будут видны на экране автомобиля")
+        }
+    }
+
     private func save() {
         let car = Car(
             make: make.trimmingCharacters(in: .whitespaces),
             model: model.trimmingCharacters(in: .whitespaces),
             year: year,
             licensePlate: licensePlate.trimmingCharacters(in: .whitespaces),
-            vin: vin.trimmingCharacters(in: .whitespaces),
-            color: color.trimmingCharacters(in: .whitespaces),
             fuelType: fuelType,
-            engineVolume: engineVolume.trimmingCharacters(in: .whitespaces),
             currentMileage: Int(currentMileage) ?? 0,
             photoData: photoData
         )
+        let details = customFields.map {
+            (key: $0.key.trimmingCharacters(in: .whitespaces),
+             value: $0.value.trimmingCharacters(in: .whitespaces))
+        }
+        car.setCustomDetails(details)
+        car.visibleHeaderDetails = visibleDetails.sorted().joined(separator: ",")
         modelContext.insert(car)
         dismiss()
     }

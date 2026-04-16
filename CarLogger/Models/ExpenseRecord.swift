@@ -2,8 +2,6 @@ import Foundation
 import SwiftData
 
 enum ExpenseCategory: String, CaseIterable, Codable {
-    case osago = "ОСАГО"
-    case kasko = "КАСКО"
     case fuel = "Топливо"
     case care = "Обслуживание"
     case repair = "Ремонт"
@@ -20,10 +18,22 @@ enum ExpenseCategory: String, CaseIterable, Codable {
 
     var defaultSubcategories: [String] {
         switch self {
-        case .care: return ["Мойка", "Шиномонтаж", "Другое"]
+        case .care: return ["ОСАГО", "КАСКО", "Мойка", "Шиномонтаж", "Другое"]
         case .other: return ["Парковка", "Платная дорога", "Другое"]
         default: return []
         }
+    }
+
+    private static let legacyMapping: [String: ExpenseCategory] = [
+        "ОСАГО": .care,
+        "КАСКО": .care,
+    ]
+
+    static func resolve(rawValue: String) -> ExpenseCategory {
+        if let cat = ExpenseCategory(rawValue: rawValue) {
+            return cat
+        }
+        return legacyMapping[rawValue] ?? .fuel
     }
 }
 
@@ -59,7 +69,7 @@ final class ExpenseRecord {
     }
 
     var expenseCategory: ExpenseCategory {
-        get { ExpenseCategory(rawValue: category) ?? .fuel }
+        get { ExpenseCategory.resolve(rawValue: category) }
         set { category = newValue.rawValue }
     }
 
@@ -74,6 +84,9 @@ final class ExpenseRecord {
     var displayTitle: String {
         if !subcategory.isEmpty {
             return subcategory
+        }
+        if ExpenseCategory(rawValue: category) == nil {
+            return category
         }
         return expenseCategory.rawValue
     }
